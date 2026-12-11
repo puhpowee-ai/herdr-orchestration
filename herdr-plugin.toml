@@ -1,0 +1,13 @@
+id = "ppw.horch"
+name = "horch"
+version = "1.0.0"
+min_herdr_version = "0.9.5"
+description = "Your coding agent coordinates a team of Claude Code and Codex workers"
+platforms = ["macos", "linux"]
+
+[[build]]
+command = ["sh", "scripts/install.sh"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["bin/horch", "_hook"]
